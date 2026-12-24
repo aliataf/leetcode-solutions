@@ -11,10 +11,10 @@ My solutions to LeetCode problems, organized by topic and difficulty. Each solut
 
 | Difficulty | Solved |
 |------------|--------|
-| 🟢 Easy    | 29     |
+| 🟢 Easy    | 30     |
 | 🟡 Medium  | 38     |
 | 🔴 Hard    | 6      |
-| **Total**  | **73** |
+| **Total**  | **74** |
 
 ## 📁 Repository Structure
 
@@ -53,6 +53,7 @@ leetcode-solutions/
 | 73 | [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | 🟡 Medium | [C++](arrays/0073_set_matrix_zeroes.cpp) |
 | 88 | [Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) | 🟢 Easy | [C++](arrays/0088_merge_sorted_array.cpp) |
 | 128 | [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) | 🟡 Medium | [C++](arrays/0128_longest_consecutive_sequence.cpp) |
+| 219 | [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/) | 🟢 Easy | [C++](arrays/0219_contains_duplicate_ii.cpp) |
 | 228 | [Summary Ranges](https://leetcode.com/problems/summary-ranges/) | 🟢 Easy | [C++](arrays/0228_summary_ranges.cpp) |
 | 1991 | [Find the Middle Index in Array](https://leetcode.com/problems/find-the-middle-index-in-array/) | 🟢 Easy | [C++](arrays/1991_find_the_middle_index_in_array.cpp) |
 
