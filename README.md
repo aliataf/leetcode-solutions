@@ -11,10 +11,10 @@ My solutions to LeetCode problems, organized by topic and difficulty. Each solut
 
 | Difficulty | Solved |
 |------------|--------|
-| 🟢 Easy    | 30     |
+| 🟢 Easy    | 31     |
 | 🟡 Medium  | 38     |
 | 🔴 Hard    | 6      |
-| **Total**  | **74** |
+| **Total**  | **75** |
 
 ## 📁 Repository Structure
 
@@ -142,6 +142,7 @@ leetcode-solutions/
 |---|-------|------------|----------|
 | 20 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | 🟢 Easy | [C++](stack-queue/0020_valid_parentheses.cpp) |
 | 84 | [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) | 🔴 Hard | [C++](stack-queue/0084_largest_rectangle_in_histogram.cpp) |
+| 225 | [Implement Stack using Queues](https://leetcode.com/problems/implement-stack-using-queues/) | 🟢 Easy | [C++](stack-queue/0225_implement_stack_using_queues.cpp) |
 
 ### Strings
 | # | Title | Difficulty | Solution |
