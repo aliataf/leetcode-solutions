@@ -11,10 +11,10 @@ My solutions to LeetCode problems, organized by topic and difficulty. Each solut
 
 | Difficulty | Solved |
 |------------|--------|
-| 🟢 Easy    | 31     |
+| 🟢 Easy    | 32     |
 | 🟡 Medium  | 38     |
 | 🔴 Hard    | 6      |
-| **Total**  | **75** |
+| **Total**  | **76** |
 
 ## 📁 Repository Structure
 
@@ -162,6 +162,7 @@ leetcode-solutions/
 | 100 | [Same Tree](https://leetcode.com/problems/same-tree/) | 🟢 Easy | [C++](trees/0100_same_tree.cpp) |
 | 112 | [Path Sum](https://leetcode.com/problems/path-sum/) | 🟢 Easy | [C++](trees/0112_path_sum.cpp) |
 | 113 | [Path Sum II](https://leetcode.com/problems/path-sum-ii/) | 🟡 Medium | [C++](trees/0113_path_sum_ii.cpp) |
+| 226 | [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/) | 🟢 Easy | [C++](trees/0226_invert_binary_tree.cpp) |
 
 ### Two Pointers
 | # | Title | Difficulty | Solution |
