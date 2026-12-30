@@ -11,10 +11,10 @@ My solutions to LeetCode problems, organized by topic and difficulty. Each solut
 
 | Difficulty | Solved |
 |------------|--------|
-| 🟢 Easy    | 33     |
+| 🟢 Easy    | 34     |
 | 🟡 Medium  | 38     |
 | 🔴 Hard    | 6      |
-| **Total**  | **77** |
+| **Total**  | **78** |
 
 ## 📁 Repository Structure
 
@@ -154,6 +154,7 @@ leetcode-solutions/
 | 28 | [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) | 🟢 Easy | [C++](strings/0028_find_index_of_first_occurrence.cpp) |
 | 49 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) | 🟡 Medium | [C++](strings/0049_group_anagrams.cpp) |
 | 58 | [Length of Last Word](https://leetcode.com/problems/length-of-last-word/) | 🟢 Easy | [C++](strings/0058_length_of_last_word.cpp) |
+| 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | 🟢 Easy | [C++](strings/0242_valid_anagram.cpp) |
 | 299 | [Bulls and Cows](https://leetcode.com/problems/bulls-and-cows/) | 🟡 Medium | [C++](strings/0299_bulls_and_cows.cpp) |
 
 ### Trees
