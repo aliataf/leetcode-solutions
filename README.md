@@ -11,10 +11,10 @@ My solutions to LeetCode problems, organized by topic and difficulty. Each solut
 
 | Difficulty | Solved |
 |------------|--------|
-| 🟢 Easy    | 34     |
+| 🟢 Easy    | 35     |
 | 🟡 Medium  | 42     |
 | 🔴 Hard    | 6      |
-| **Total**  | **82** |
+| **Total**  | **83** |
 
 ## 📁 Repository Structure
 
@@ -71,6 +71,7 @@ leetcode-solutions/
 | 4 | [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) | 🔴 Hard | [C++](binary-search/0004_median_of_two_sorted_arrays.cpp) |
 | 35 | [Search Insert Position](https://leetcode.com/problems/search-insert-position/) | 🟢 Easy | [C++](binary-search/0035_search_insert_position.cpp) |
 | 74 | [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/) | 🟡 Medium | [C++](binary-search/0074_search_a_2d_matrix.cpp) |
+| 704 | [Binary Search](https://leetcode.com/problems/binary-search/) | 🟢 Easy | [C++](binary-search/0704_binary_search.cpp) |
 
 ### Dynamic Programming
 | # | Title | Difficulty | Solution |
