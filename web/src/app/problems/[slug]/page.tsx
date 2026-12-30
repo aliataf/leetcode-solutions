@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, Lightbulb } from "lucide-react";
 import { DifficultyBadge } from "@/components/difficulty-badge";
@@ -9,6 +8,7 @@ import { ComplexityBadge } from "@/components/complexity-badge";
 import { CodeBlock } from "@/components/code-block";
 import { GithubIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
+import { ProblemImage } from "@/components/problem-image";
 import { getAllSlugs, getAllSolutions, getSolutionBySlug } from "@/lib/solutions";
 import { problemJsonLd, problemMetadata } from "@/lib/seo";
 import type { Solution } from "@/types/solution";
@@ -186,7 +186,10 @@ export default async function ProblemPage({ params }: PageParams) {
 
       {s.description ? (
         <section className="mt-8" aria-labelledby="problem-description-heading">
-          <details className="group rounded-xl border border-border bg-card open:bg-card">
+          <details
+            open
+            className="group rounded-xl border border-border bg-card open:bg-card"
+          >
             <summary className="cursor-pointer list-none px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted/40 group-open:border-b group-open:border-border">
               <span id="problem-description-heading" className="inline-flex items-center gap-2">
                 Problem description
@@ -197,6 +200,13 @@ export default async function ProblemPage({ params }: PageParams) {
             </summary>
             <div className="px-5 py-4 text-sm leading-relaxed text-foreground">
               <p className="whitespace-pre-line">{s.description}</p>
+              {s.descriptionImage ? (
+                <ProblemImage
+                  image={s.descriptionImage}
+                  alt={`Illustration for ${s.title}`}
+                  className="mt-4"
+                />
+              ) : null}
             </div>
           </details>
         </section>
@@ -214,12 +224,10 @@ export default async function ProblemPage({ params }: PageParams) {
                   Example {idx + 1}
                 </div>
                 {ex.image ? (
-                  <Image
-                    src={ex.image.src}
-                    width={ex.image.width}
-                    height={ex.image.height}
+                  <ProblemImage
+                    image={ex.image}
                     alt={`Diagram for example ${idx + 1} of ${s.title}`}
-                    className="mb-3 h-auto w-full rounded-lg bg-white sm:max-w-md"
+                    className="mb-3"
                   />
                 ) : null}
                 <dl className="space-y-1.5 font-mono text-xs leading-relaxed">

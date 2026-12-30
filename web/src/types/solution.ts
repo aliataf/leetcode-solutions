@@ -17,14 +17,14 @@ export type Topic =
   | "trees"
   | "two-pointers";
 
-export interface ExampleImage {
+export interface ProblemImage {
   src: string;
   width: number;
   height: number;
 }
 
 export interface Example {
-  image?: ExampleImage;
+  image?: ProblemImage;
   input: string;
   output: string;
   explanation?: string;
@@ -51,6 +51,7 @@ export interface Solution {
   topic: Topic;
   topicLabel: string;
   description: string;
+  descriptionImage?: ProblemImage;
   examples: Example[];
   constraints: string[];
   followUp?: string;

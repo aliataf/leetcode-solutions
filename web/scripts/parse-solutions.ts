@@ -7,6 +7,7 @@ import type {
   ApproachBlock,
   Difficulty,
   Example,
+  ProblemImage,
   Solution,
   SolutionsManifest,
   Topic,
@@ -77,6 +78,14 @@ function sliceSections(text: string, labels: string[]): Map<string, string> {
   return out;
 }
 
+const IMAGE_RE = /^Image:\s*(https:\/\/\S+)\s+(\d+)x(\d+)\s*$/m;
+
+function parseImage(text: string): ProblemImage | undefined {
+  const m = text.match(IMAGE_RE);
+  if (!m) return undefined;
+  return { src: m[1], width: Number(m[2]), height: Number(m[3]) };
+}
+
 function parseExamples(text: string): Example[] {
   if (!text) return [];
   const blocks: string[] = [];
@@ -101,16 +110,9 @@ function parseExamples(text: string): Example[] {
     const inputMatch = raw.match(/^Input:\s*([\s\S]*?)(?=\n(?:Output:|Explanation:)|$)/m);
     const outputMatch = raw.match(/^Output:\s*([\s\S]*?)(?=\n(?:Explanation:)|$)/m);
     const explanationMatch = raw.match(/^Explanation:\s*([\s\S]*)$/m);
-    const imageMatch = raw.match(/^Image:\s*(https:\/\/\S+)\s+(\d+)x(\d+)\s*$/m);
     if (!inputMatch && !outputMatch) continue;
     out.push({
-      image: imageMatch
-        ? {
-            src: imageMatch[1],
-            width: Number(imageMatch[2]),
-            height: Number(imageMatch[3]),
-          }
-        : undefined,
+      image: parseImage(raw),
       input: inputMatch?.[1].trim() ?? "",
       output: outputMatch?.[1].trim() ?? "",
       explanation: explanationMatch?.[1].trim() || undefined,
@@ -139,6 +141,7 @@ interface HeaderData {
   link: string;
   difficulty: Difficulty;
   description: string;
+  descriptionImage?: ProblemImage;
   examples: Example[];
   constraints: string[];
   followUp?: string;
@@ -181,6 +184,9 @@ function parseHeader(source: string): HeaderData {
       .trim();
   }
 
+  const descriptionImage = parseImage(descriptionBody);
+  descriptionBody = descriptionBody.replace(IMAGE_RE, "").trim();
+
   const followUp =
     sections.get("Follow up:") ?? sections.get("Follow-up:") ?? undefined;
 
@@ -190,6 +196,7 @@ function parseHeader(source: string): HeaderData {
     link,
     difficulty,
     description: normalizeProse(descriptionBody),
+    descriptionImage,
     examples: parseExamples(examplesBody),
     constraints: parseConstraints(sections.get("Constraints:") ?? ""),
     followUp: followUp ? normalizeProse(followUp) : undefined,
@@ -402,6 +409,7 @@ function parseSolutionFile(topic: Topic, filename: string): Solution {
     topic,
     topicLabel: TOPIC_LABELS[topic],
     description: header.description,
+    descriptionImage: header.descriptionImage,
     examples: header.examples,
     constraints: header.constraints,
     followUp: header.followUp,
