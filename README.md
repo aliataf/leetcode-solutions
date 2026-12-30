@@ -12,9 +12,9 @@ My solutions to LeetCode problems, organized by topic and difficulty. Each solut
 | Difficulty | Solved |
 |------------|--------|
 | 🟢 Easy    | 34     |
-| 🟡 Medium  | 40     |
+| 🟡 Medium  | 41     |
 | 🔴 Hard    | 6      |
-| **Total**  | **80** |
+| **Total**  | **81** |
 
 ## 📁 Repository Structure
 
@@ -175,6 +175,7 @@ leetcode-solutions/
 | 42 | [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) | 🔴 Hard | [C++](two-pointers/0042_trapping_rain_water.cpp) |
 | 75 | [Sort Colors](https://leetcode.com/problems/sort-colors/) | 🟡 Medium | [C++](two-pointers/0075_sort_colors.cpp) |
 | 125 | [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) | 🟢 Easy | [C++](two-pointers/0125_valid_palindrome.cpp) |
+| 167 | [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) | 🟡 Medium | [C++](two-pointers/0167_two_sum_ii_input_array_is_sorted.cpp) |
 
 ## 📝 Solution Template
 
