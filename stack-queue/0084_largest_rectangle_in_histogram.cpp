@@ -8,11 +8,14 @@
  * where the width of each bar is 1, return the area of the largest rectangle in
  * the histogram.
  *
- * Example:
+ * Example 1:
+ * Image: https://assets.leetcode.com/uploads/2021/01/04/histogram.jpg 522x242
  * Input: heights = [2,1,5,6,2,3]
  * Output: 10
  * Explanation: The largest rectangle has an area = 10 units.
  *
+ * Example 2:
+ * Image: https://assets.leetcode.com/uploads/2021/01/04/histogram-1.jpg 202x362
  * Input: heights = [2,4]
  * Output: 4
  *

@@ -8,10 +8,12 @@
  * values.
  *
  * Example 1:
+ * Image: https://assets.leetcode.com/uploads/2024/08/29/screenshot-2024-08-29-202743.png 254x335
  * Input: root = [1,null,2,3]
  * Output: [1,3,2]
  *
  * Example 2:
+ * Image: https://assets.leetcode.com/uploads/2024/08/29/tree_2.png 524x428
  * Input: root = [1,2,3,4,5,null,8,null,null,6,7,9]
  * Output: [4,2,6,5,7,1,3,9,8]
  *

@@ -8,6 +8,7 @@
  * of each bar is 1, compute how much water it can trap after raining.
  *
  * Example:
+ * Image: https://assets.leetcode.com/uploads/2018/10/22/rainwatertrap.png 412x161
  * Input: height = [0,1,0,2,1,0,1,3,2,1,2,1]
  * Output: 6
  * Explanation: The elevation map (black section) is represented by array

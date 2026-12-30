@@ -8,6 +8,7 @@
  * and return its head.
  *
  * Example:
+ * Image: https://assets.leetcode.com/uploads/2020/10/03/remove_ex1.jpg 542x222
  * Input: head = [1,2,3,4,5], n = 2
  * Output: [1,2,3,5]
  *

@@ -7,6 +7,8 @@
  * Given an integer rowIndex, return the rowIndex-th (0-indexed) row of the
  * Pascal's triangle.
  *
+ * Image: https://upload.wikimedia.org/wikipedia/commons/0/0d/PascalTriangleAnimated2.gif 260x240
+ *
  * Example:
  * Input: rowIndex = 3
  * Output: [1,3,3,1]

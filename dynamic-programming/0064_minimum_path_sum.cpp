@@ -9,6 +9,7 @@
  * Note: You can only move either down or right at any point in time.
  *
  * Example:
+ * Image: https://assets.leetcode.com/uploads/2020/11/05/minpath.jpg 242x242
  * Input: grid = [[1,3,1],[1,5,1],[4,2,1]]
  * Output: 7
  * Explanation: The path 1 → 3 → 1 → 1 → 1 minimizes the sum.

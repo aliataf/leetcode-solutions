@@ -9,6 +9,7 @@
  * (i.e., only nodes themselves may be changed).
  *
  * Example 1:
+ * Image: https://assets.leetcode.com/uploads/2020/10/03/swap_ex1.jpg 422x222
  * Input: head = [1,2,3,4]
  * Output: [2,1,4,3]
  *

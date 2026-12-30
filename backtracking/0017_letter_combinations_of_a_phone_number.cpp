@@ -8,6 +8,8 @@
  * letter combinations that the number could represent. Return the answer in any
  * order.
  *
+ * Image: https://assets.leetcode.com/uploads/2022/03/15/1200px-telephone-keypad2svg.png 1200x973
+ *
  * Example:
  * Input: digits = "23"
  * Output: ["ad","ae","af","bd","be","bf","cd","ce","cf"]

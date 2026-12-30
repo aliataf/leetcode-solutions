@@ -8,9 +8,22 @@
  * copy (clone) of the graph. Each node in the graph contains a value (int) and
  * a list of its neighbors.
  *
- * Example:
+ * Example 1:
+ * Image: https://assets.leetcode.com/uploads/2019/11/04/133_clone_graph_question.png 2008x2210
  * Input: adjList = [[2,4],[1,3],[2,4],[1,3]]
  * Output: [[2,4],[1,3],[2,4],[1,3]]
+ *
+ * Example 2:
+ * Image: https://assets.leetcode.com/uploads/2020/01/07/graph.png 163x148
+ * Input: adjList = [[]]
+ * Output: [[]]
+ * Explanation: Note that the input contains one empty list. The graph consists
+ * of only one node with val = 1 and it does not have any neighbors.
+ *
+ * Example 3:
+ * Input: adjList = []
+ * Output: []
+ * Explanation: This an empty graph, it does not have any nodes.
  *
  * Constraints:
  * - The number of nodes in the graph is in the range [0, 100].

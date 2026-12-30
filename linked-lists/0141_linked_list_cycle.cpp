@@ -8,11 +8,25 @@
  * cycle in it. Return true if there is a cycle in the linked list. Otherwise,
  * return false.
  *
- * Example:
+ * Example 1:
+ * Image: https://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist.png 531x171
  * Input: head = [3,2,0,-4], pos = 1
  * Output: true
  * Explanation: There is a cycle in the linked list, where the tail connects to
  * the 1st node.
+ *
+ * Example 2:
+ * Image: https://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist_test2.png 201x105
+ * Input: head = [1,2], pos = 0
+ * Output: true
+ * Explanation: There is a cycle in the linked list, where the tail connects to
+ * the 0th node.
+ *
+ * Example 3:
+ * Image: https://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist_test3.png 65x65
+ * Input: head = [1], pos = -1
+ * Output: false
+ * Explanation: There is no cycle in the linked list.
  *
  * Constraints:
  * - The number of nodes in the list is in the range [0, 10^4].

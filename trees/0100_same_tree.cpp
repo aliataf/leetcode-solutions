@@ -9,14 +9,17 @@
  * are structurally identical, and the nodes have the same value.
  *
  * Example 1:
+ * Image: https://assets.leetcode.com/uploads/2020/12/20/ex1.jpg 622x182
  * Input: p = [1,2,3], q = [1,2,3]
  * Output: true
  *
  * Example 2:
+ * Image: https://assets.leetcode.com/uploads/2020/12/20/ex2.jpg 382x182
  * Input: p = [1,2], q = [1,null,2]
  * Output: false
  *
  * Example 3:
+ * Image: https://assets.leetcode.com/uploads/2020/12/20/ex3.jpg 622x182
  * Input: p = [1,2,1], q = [1,1,2]
  * Output: false
  *

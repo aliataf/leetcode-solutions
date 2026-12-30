@@ -11,11 +11,14 @@
  * number of possible unique paths that the robot can take to reach the
  * bottom-right.
  *
- * Example:
+ * Example 1:
+ * Image: https://assets.leetcode.com/uploads/2020/11/04/robot1.jpg 242x242
  * Input: obstacleGrid = [[0,0,0],[0,1,0],[0,0,0]]
  * Output: 2
  * Explanation: There is one obstacle in the middle of the 3x3 grid above.
  *
+ * Example 2:
+ * Image: https://assets.leetcode.com/uploads/2020/11/04/robot2.jpg 162x162
  * Input: obstacleGrid = [[0,1],[0,0]]
  * Output: 1
  *

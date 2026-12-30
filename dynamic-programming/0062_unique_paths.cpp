@@ -10,6 +10,7 @@
  * number of possible unique paths.
  *
  * Example:
+ * Image: https://assets.leetcode.com/uploads/2018/10/22/robot_maze.png 400x183
  * Input: m = 3, n = 7
  * Output: 28
  *
