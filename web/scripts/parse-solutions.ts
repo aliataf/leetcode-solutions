@@ -329,20 +329,23 @@ function extractCode(source: string): string {
     supportingStructs.push(sm[1].trim());
   }
 
-  const classMatch = source.match(/^(class\s+Solution\s*\{[\s\S]*?\n\};)/m);
-  if (!classMatch) throw new Error("Missing 'class Solution { ... };' block");
-  let classBody = classMatch[1];
+  let classBody = getClassBody(source);
   // Remove the leading approach doc comment.
   classBody = classBody.replace(/\s*\/\*[\s\S]*?\*\/\s*\n?/, "\n");
-  classBody = classBody.replace(/^class Solution \{\s*\n/, "class Solution {\n");
+  classBody = classBody.replace(/^(class \w+ \{)\s*\n/, "$1\n");
 
   const parts = [...supportingStructs, classBody.trim()];
   return parts.join("\n\n");
 }
 
 function getClassBody(source: string): string {
-  const classMatch = source.match(/^(class\s+Solution\s*\{[\s\S]*?\n\};)/m);
-  if (!classMatch) throw new Error("Missing 'class Solution' block");
+  // Most problems use `class Solution`; design problems (e.g. MyStack) name
+  // the class after the structure being implemented, so fall back to the
+  // first top-level class in the file.
+  const classMatch =
+    source.match(/^(class\s+Solution\s*\{[\s\S]*?\n\};)/m) ??
+    source.match(/^(class\s+\w+\s*\{[\s\S]*?\n\};)/m);
+  if (!classMatch) throw new Error("Missing 'class <Name> { ... };' block");
   return classMatch[1];
 }
 
