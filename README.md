@@ -12,9 +12,9 @@ My solutions to LeetCode problems, organized by topic and difficulty. Each solut
 | Difficulty | Solved |
 |------------|--------|
 | 🟢 Easy    | 34     |
-| 🟡 Medium  | 38     |
+| 🟡 Medium  | 39     |
 | 🔴 Hard    | 6      |
-| **Total**  | **78** |
+| **Total**  | **79** |
 
 ## 📁 Repository Structure
 
@@ -55,6 +55,7 @@ leetcode-solutions/
 | 128 | [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) | 🟡 Medium | [C++](arrays/0128_longest_consecutive_sequence.cpp) |
 | 219 | [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/) | 🟢 Easy | [C++](arrays/0219_contains_duplicate_ii.cpp) |
 | 228 | [Summary Ranges](https://leetcode.com/problems/summary-ranges/) | 🟢 Easy | [C++](arrays/0228_summary_ranges.cpp) |
+| 347 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) | 🟡 Medium | [C++](arrays/0347_top_k_frequent_elements.cpp) |
 | 1991 | [Find the Middle Index in Array](https://leetcode.com/problems/find-the-middle-index-in-array/) | 🟢 Easy | [C++](arrays/1991_find_the_middle_index_in_array.cpp) |
 
 ### Backtracking
