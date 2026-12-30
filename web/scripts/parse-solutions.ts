@@ -86,6 +86,24 @@ function parseImage(text: string): ProblemImage | undefined {
   return { src: m[1], width: Number(m[2]), height: Number(m[3]) };
 }
 
+const WRAPPED_LINE_LENGTH = 55;
+
+function reflow(text: string): string {
+  const out: string[] = [];
+  let prevLength = 0;
+  for (const raw of text.trim().split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (out.length > 0 && prevLength >= WRAPPED_LINE_LENGTH && !LIST_ITEM_RE.test(line)) {
+      out[out.length - 1] += ` ${line}`;
+    } else {
+      out.push(line);
+    }
+    prevLength = line.length;
+  }
+  return out.join("\n");
+}
+
 function parseExamples(text: string): Example[] {
   if (!text) return [];
   const blocks: string[] = [];
@@ -99,6 +117,10 @@ function parseExamples(text: string): Example[] {
         buf = [];
       }
       continue;
+    }
+    if (/^Input:/.test(line.trim()) && buf.some((l) => /^Input:/.test(l.trim()))) {
+      blocks.push(buf.join("\n").trim());
+      buf = [];
     }
     buf.push(line);
   }
@@ -115,7 +137,7 @@ function parseExamples(text: string): Example[] {
       image: parseImage(raw),
       input: inputMatch?.[1].trim() ?? "",
       output: outputMatch?.[1].trim() ?? "",
-      explanation: explanationMatch?.[1].trim() || undefined,
+      explanation: reflow(explanationMatch?.[1] ?? "") || undefined,
     });
   }
   return out;
@@ -203,10 +225,18 @@ function parseHeader(source: string): HeaderData {
   };
 }
 
+const LIST_ITEM_RE = /^(?:\d+\.|[-•])\s/;
+
 function normalizeProse(s: string) {
   return s
     .split(/\n{2,}/)
-    .map((para) => para.split("\n").map((l) => l.trim()).join(" ").trim())
+    .map((para) =>
+      para
+        .split("\n")
+        .map((l) => l.trim())
+        .reduce((acc, l) => (LIST_ITEM_RE.test(l) ? `${acc}\n${l}` : `${acc} ${l}`), "")
+        .trim(),
+    )
     .filter(Boolean)
     .join("\n\n");
 }
@@ -229,7 +259,7 @@ function parseApproach(classBody: string): ApproachBlock {
   ]);
 
   const keyInsightRaw = sections.get("Key Insight:");
-  const strategyRaw = sections.get("Strategy:");
+  const [strategyRaw, strategyNoteRaw] = splitStrategyNote(sections.get("Strategy:"));
   const timeRaw = sections.get("Time Complexity:");
   const spaceRaw = sections.get("Space Complexity:");
 
@@ -251,6 +281,7 @@ function parseApproach(classBody: string): ApproachBlock {
     title,
     keyInsight: keyInsightRaw ? normalizeProse(keyInsightRaw) : undefined,
     strategy: strategyRaw ? parseStrategy(strategyRaw) : undefined,
+    strategyNote: strategyNoteRaw ? normalizeProse(strategyNoteRaw) : undefined,
     summary,
     ...timeCx,
     ...spaceCx,
@@ -279,15 +310,25 @@ function extractInlineComplexity(text: string): {
   return out;
 }
 
+function splitStrategyNote(text?: string): [string | undefined, string | undefined] {
+  if (!text || !/^\d+\.\s/m.test(text)) return [undefined, text];
+  const m = /\n\s*\n(?!\s*(?:\d+\.|[-•])\s)/.exec(text.trim());
+  if (!m) return [text, undefined];
+  return [text.trim().slice(0, m.index), text.trim().slice(m.index).trim()];
+}
+
 function parseStrategy(text: string): string[] {
   const trimmed = text.trim();
-  const steps: string[] = [];
-  const re = /^(\d+)\.\s+([\s\S]*?)(?=\n\d+\.\s+|$)/gm;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(trimmed)) !== null) {
-    steps.push(m[2].trim().replace(/\s+/g, " "));
-  }
-  return steps;
+  return trimmed
+    .split(/^(?=\d+\.\s)/m)
+    .filter((step) => /^\d+\.\s/.test(step))
+    .map((step) =>
+      step
+        .replace(/^\d+\.\s+/, "")
+        .split(/\n\s*[-•]\s+/)
+        .map((part) => part.trim().replace(/\s+/g, " "))
+        .join("\n"),
+    );
 }
 
 function splitComplexity(
@@ -311,7 +352,7 @@ function splitComplexity(
 function extractBigO(text: string): { expr: string; note: string } {
   // Find one or more O(...) expressions chained by "or"/"+"/"*"/"/" and
   // separate them from any trailing description.
-  const exprRe = /O\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g;
+  const exprRe = /O\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g;
   const matches: { idx: number; end: number; str: string }[] = [];
   let m: RegExpExecArray | null;
   while ((m = exprRe.exec(text)) !== null) {
@@ -346,7 +387,7 @@ function extractCode(source: string): string {
 
   let classBody = getClassBody(source);
   // Remove the leading approach doc comment.
-  classBody = classBody.replace(/\s*\/\*[\s\S]*?\*\/\s*\n?/, "\n");
+  classBody = classBody.replace(/\s*\/\*[\s\S]*?\*\/[^\S\n]*\n?/, "\n");
   classBody = classBody.replace(/^(class \w+ \{)\s*\n/, "$1\n");
 
   const parts = [...supportingStructs, classBody.trim()];

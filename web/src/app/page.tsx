@@ -10,6 +10,7 @@ import { TopicBadge } from "@/components/topic-badge";
 import { getAllSolutions, getManifest, getSolutionBySlug } from "@/lib/solutions";
 import { difficultyCounts, recentlySolved, topicCounts } from "@/lib/stats";
 import { FEATURED_SLUGS, OWNER } from "@/lib/constants";
+import { MathExpression } from "@/components/math-text";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -129,7 +130,7 @@ export default function HomePage() {
                 <div className="mt-auto flex items-center justify-between">
                   <TopicBadge topic={s.topic} asLink={false} />
                   <span className="font-mono text-xs text-muted-foreground">
-                    {s.approach.timeComplexity ?? ""}
+                    <MathExpression>{s.approach.timeComplexity ?? ""}</MathExpression>
                   </span>
                 </div>
               </Link>

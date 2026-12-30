@@ -55,8 +55,8 @@
   --color-medium-bg: var(--medium-bg);
   --color-hard: var(--hard);
   --color-hard-bg: var(--hard-bg);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 html {
@@ -71,6 +71,41 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.02em;
+}
+
+code,
+pre,
+.font-mono {
+  font-variant-ligatures: none;
+}
+
+.math {
+  font-family: var(--font-stix), "STIX Two Text", Georgia, serif;
+  font-size: 1.08em;
+}
+
+.math i {
+  padding-right: 0.04em;
+}
+
+.math.text-2xl {
+  font-size: 1.5rem;
+}
+
+.identifier {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+sup {
+  font-size: 0.7em;
+  line-height: 0;
 }
 
 .shiki,
@@ -89,6 +124,13 @@ html.dark .shiki span {
   font-style: var(--shiki-dark-font-style);
   font-weight: var(--shiki-dark-font-weight);
   text-decoration: var(--shiki-dark-text-decoration);
+}
+
+html .shiki,
+html .shiki span,
+html.dark .shiki,
+html.dark .shiki span {
+  background-color: transparent;
 }
 
 .shiki code {

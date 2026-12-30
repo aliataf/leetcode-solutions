@@ -34,6 +34,7 @@ export interface ApproachBlock {
   title: string;
   keyInsight?: string;
   strategy?: string[];
+  strategyNote?: string;
   summary?: string;
   timeComplexity?: string;
   timeComplexityNote?: string;

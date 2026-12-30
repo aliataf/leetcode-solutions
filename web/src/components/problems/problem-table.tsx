@@ -8,6 +8,7 @@ import type { Difficulty, Solution, Topic } from "@/types/solution";
 import { DifficultyBadge } from "@/components/difficulty-badge";
 import { TopicBadge } from "@/components/topic-badge";
 import { TOPIC_LABELS, TOPIC_ORDER } from "@/lib/constants";
+import { MathExpression } from "@/components/math-text";
 
 type DifficultyFilter = "All" | Difficulty;
 type TopicFilter = "All" | Topic;
@@ -130,7 +131,7 @@ export function ProblemTable({ solutions }: { solutions: Solution[] }) {
                   {s.title}
                 </span>
                 <span className="hidden font-mono text-xs text-muted-foreground sm:inline">
-                  {s.approach.timeComplexity ?? ""}
+                  <MathExpression>{s.approach.timeComplexity ?? ""}</MathExpression>
                 </span>
                 <TopicBadge
                   topic={s.topic}

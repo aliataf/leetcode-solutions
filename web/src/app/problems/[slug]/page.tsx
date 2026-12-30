@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, Lightbulb } from "lucide-react";
+import { ArrowLeft, ChevronDown, ExternalLink } from "lucide-react";
 import { DifficultyBadge } from "@/components/difficulty-badge";
 import { TopicBadge } from "@/components/topic-badge";
 import { ComplexityBadge } from "@/components/complexity-badge";
 import { CodeBlock } from "@/components/code-block";
 import { GithubIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
+import { Constraint, MathText } from "@/components/math-text";
 import { ProblemImage } from "@/components/problem-image";
 import { getAllSlugs, getAllSolutions, getSolutionBySlug } from "@/lib/solutions";
 import { problemJsonLd, problemMetadata } from "@/lib/seo";
@@ -64,12 +65,12 @@ export default async function ProblemPage({ params }: PageParams) {
     : null;
 
   return (
-    <article className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
       <JsonLd id={`ld-problem-${s.slug}`} data={problemJsonLd(s)} />
 
       <nav
         aria-label="Breadcrumb"
-        className="mb-6 flex items-center gap-2 text-xs text-muted-foreground"
+        className="mb-6 flex items-center gap-2 text-sm text-muted-foreground"
       >
         <Link
           href="/problems"
@@ -82,186 +83,100 @@ export default async function ProblemPage({ params }: PageParams) {
         <span className="font-mono">#{s.paddedNumber}</span>
       </nav>
 
-      <header className="flex flex-col gap-4 border-b border-border pb-6">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="font-mono">#{s.paddedNumber}</span>
-          <span>·</span>
-          <DifficultyBadge difficulty={s.difficulty} />
-          <TopicBadge topic={s.topic} />
-        </div>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+      <header className="flex flex-col gap-4 border-b border-border pb-10">
+        <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
           {s.title}
         </h1>
-        <p className="text-sm text-muted-foreground">
-          LeetCode #{s.number} · {s.difficulty} · {s.topicLabel} · C++ solution
-          with worked-out approach and complexity analysis.
-        </p>
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+          <div className="flex items-center gap-2">
+            <DifficultyBadge difficulty={s.difficulty} />
+            <TopicBadge topic={s.topic} />
+          </div>
           <a
             href={s.link}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-foreground transition-colors hover:bg-muted"
+            className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
           >
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden />
             View on LeetCode
-            <ExternalLink className="h-3 w-3" />
           </a>
           <a
             href={s.githubUrl}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-foreground transition-colors hover:bg-muted"
+            className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
           >
-            <GithubIcon className="h-3 w-3" />
+            <GithubIcon className="h-3.5 w-3.5" />
             Source on GitHub
           </a>
         </div>
       </header>
 
-      <section className="mt-8 flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <p className="text-xs uppercase tracking-wider text-muted-foreground">
-            Approach
-          </p>
-          <h2 className="text-xl font-semibold">{s.approach.title}</h2>
-        </div>
-
-        {s.approach.keyInsight ? (
-          <div className="flex items-start gap-3 rounded-xl border border-border bg-muted/40 p-4">
-            <div className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-accent/15 text-accent">
-              <Lightbulb className="h-3.5 w-3.5" aria-hidden />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Key insight
-              </div>
-              <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-foreground">
-                {s.approach.keyInsight}
-              </p>
-            </div>
-          </div>
-        ) : null}
-
-        {s.approach.summary && !s.approach.strategy ? (
-          <p className="whitespace-pre-line text-sm leading-relaxed text-foreground">
-            {s.approach.summary}
-          </p>
-        ) : null}
-
-        {s.approach.strategy && s.approach.strategy.length > 0 ? (
-          <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Strategy
-            </p>
-            <ol className="space-y-2.5 text-sm leading-relaxed">
-              {s.approach.strategy.map((step, idx) => (
-                <li key={idx} className="flex gap-3">
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-foreground/10 font-mono text-[11px] font-semibold text-foreground">
-                    {idx + 1}
-                  </span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ) : null}
-
-        <div className="grid gap-3 sm:grid-cols-2">
-          {s.approach.timeComplexity ? (
-            <ComplexityBadge
-              kind="time"
-              expression={s.approach.timeComplexity}
-              note={s.approach.timeComplexityNote}
-            />
-          ) : null}
-          {s.approach.spaceComplexity ? (
-            <ComplexityBadge
-              kind="space"
-              expression={s.approach.spaceComplexity}
-              note={s.approach.spaceComplexityNote}
-            />
-          ) : null}
-        </div>
-      </section>
-
       {s.description ? (
-        <section className="mt-8" aria-labelledby="problem-description-heading">
-          <details
-            open
-            className="group rounded-xl border border-border bg-card open:bg-card"
-          >
-            <summary className="cursor-pointer list-none px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted/40 group-open:border-b group-open:border-border">
-              <span id="problem-description-heading" className="inline-flex items-center gap-2">
-                Problem description
-                <span className="text-xs font-normal text-muted-foreground">
-                  (from LeetCode)
-                </span>
-              </span>
-            </summary>
-            <div className="px-5 py-4 text-sm leading-relaxed text-foreground">
-              <p className="whitespace-pre-line">{s.description}</p>
-              {s.descriptionImage ? (
-                <ProblemImage
-                  image={s.descriptionImage}
-                  alt={`Illustration for ${s.title}`}
-                  className="mt-4"
-                />
-              ) : null}
-            </div>
-          </details>
-        </section>
+        <details open className="group mt-10">
+          <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+            <h2 className="text-xl font-semibold tracking-tight">Problem description</h2>
+            <ChevronDown
+              className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
+              aria-hidden
+            />
+          </summary>
+          <p className="mt-4 whitespace-pre-line leading-7">
+            <MathText>{s.description}</MathText>
+          </p>
+          {s.descriptionImage ? (
+            <ProblemImage
+              image={s.descriptionImage}
+              alt={`Illustration for ${s.title}`}
+              className="mt-5"
+            />
+          ) : null}
+        </details>
       ) : null}
 
       {s.examples.length > 0 ? (
-        <section className="mt-8">
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            Examples
-          </h2>
-          <div className="flex flex-col gap-3">
+        <section className="mt-12">
+          <h2 className="text-xl font-semibold tracking-tight">Examples</h2>
+          <ol className="mt-4 divide-y divide-border rounded-xl border border-border bg-card">
             {s.examples.map((ex, idx) => (
-              <div key={idx} className="rounded-xl border border-border bg-card p-4">
-                <div className="mb-2 text-xs font-semibold text-muted-foreground">
-                  Example {idx + 1}
-                </div>
+              <li key={idx} className="p-5 sm:p-6">
+                <h3 className="sr-only">Example {idx + 1}</h3>
                 {ex.image ? (
                   <ProblemImage
                     image={ex.image}
                     alt={`Diagram for example ${idx + 1} of ${s.title}`}
-                    className="mb-3"
+                    className="mb-5"
                   />
                 ) : null}
-                <dl className="space-y-1.5 font-mono text-xs leading-relaxed">
-                  <div className="flex gap-2">
-                    <dt className="shrink-0 text-muted-foreground">Input:</dt>
-                    <dd className="text-foreground">{ex.input}</dd>
-                  </div>
-                  <div className="flex gap-2">
-                    <dt className="shrink-0 text-muted-foreground">Output:</dt>
-                    <dd className="text-foreground">{ex.output}</dd>
-                  </div>
-                  {ex.explanation ? (
-                    <div className="flex gap-2">
-                      <dt className="shrink-0 text-muted-foreground">Note:</dt>
-                      <dd className="font-sans text-foreground">{ex.explanation}</dd>
-                    </div>
-                  ) : null}
+                <dl className="grid gap-x-4 gap-y-1 sm:grid-cols-[4.5rem_1fr] sm:gap-y-2">
+                  <dt className="text-sm leading-6 text-muted-foreground">Input</dt>
+                  <dd className="min-w-0 whitespace-pre-wrap font-mono text-sm leading-6 [overflow-wrap:anywhere]">
+                    {ex.input}
+                  </dd>
+                  <dt className="text-sm leading-6 text-muted-foreground">Output</dt>
+                  <dd className="min-w-0 whitespace-pre-wrap font-mono text-sm font-medium leading-6 [overflow-wrap:anywhere]">
+                    {ex.output}
+                  </dd>
                 </dl>
-              </div>
+                {ex.explanation ? (
+                  <p className="mt-3 whitespace-pre-line text-[0.9375rem] leading-relaxed text-muted-foreground sm:pl-[5.5rem]">
+                    <MathText>{ex.explanation}</MathText>
+                  </p>
+                ) : null}
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
       ) : null}
 
       {s.constraints.length > 0 ? (
-        <section className="mt-8">
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            Constraints
-          </h2>
-          <ul className="space-y-1.5 rounded-xl border border-border bg-card p-4 font-mono text-xs leading-relaxed text-foreground">
+        <section className="mt-12">
+          <h2 className="text-xl font-semibold tracking-tight">Constraints</h2>
+          <ul className="mt-4 list-disc space-y-1.5 pl-5 leading-7 marker:text-muted-foreground">
             {s.constraints.map((c, idx) => (
-              <li key={idx} className="flex gap-2">
-                <span className="text-muted-foreground">•</span>
-                <span>{c}</span>
+              <li key={idx}>
+                <Constraint>{c}</Constraint>
               </li>
             ))}
           </ul>
@@ -269,18 +184,85 @@ export default async function ProblemPage({ params }: PageParams) {
       ) : null}
 
       {s.followUp ? (
-        <section className="mt-8 rounded-xl border border-accent/30 bg-accent/5 p-4">
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-accent">
-            Follow-up
+        <section className="mt-12">
+          <h2 className="text-xl font-semibold tracking-tight">Follow-up</h2>
+          <p className="mt-4 leading-7">
+            <MathText>{s.followUp}</MathText>
           </p>
-          <p className="text-sm leading-relaxed text-foreground">{s.followUp}</p>
         </section>
       ) : null}
 
-      <section className="mt-10">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-          C++ Solution
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold tracking-tight">
+          <span className="font-normal text-muted-foreground">Approach: </span>
+          <MathText>{s.approach.title}</MathText>
         </h2>
+
+        {s.approach.keyInsight ? (
+          <p className="mt-4 whitespace-pre-line leading-7">
+            <MathText>{s.approach.keyInsight}</MathText>
+          </p>
+        ) : null}
+
+        {s.approach.summary && !s.approach.strategy ? (
+          <p className="mt-4 whitespace-pre-line leading-7">
+            <MathText>{s.approach.summary}</MathText>
+          </p>
+        ) : null}
+
+        {s.approach.strategy && s.approach.strategy.length > 0 ? (
+          <ol className="mt-6 space-y-3 leading-7">
+            {s.approach.strategy.map((step, idx) => {
+              const [text, ...details] = step.split("\n");
+              return (
+                <li key={idx} className="grid grid-cols-[1.5rem_1fr] gap-x-2">
+                  <span className="tabular-nums text-muted-foreground">{idx + 1}.</span>
+                  <div className="min-w-0">
+                    <MathText>{text}</MathText>
+                    {details.length > 0 ? (
+                      <ul className="mt-1 list-disc space-y-1 pl-5 marker:text-muted-foreground">
+                        {details.map((detail, i) => (
+                          <li key={i}>
+                            <MathText>{detail}</MathText>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        ) : null}
+
+        {s.approach.strategyNote ? (
+          <p className="mt-5 whitespace-pre-line leading-7">
+            <MathText>{s.approach.strategyNote}</MathText>
+          </p>
+        ) : null}
+
+        {s.approach.timeComplexity || s.approach.spaceComplexity ? (
+          <dl className="mt-8 grid gap-6 rounded-xl bg-muted/60 p-5 sm:grid-cols-2 sm:gap-8 sm:p-6">
+            {s.approach.timeComplexity ? (
+              <ComplexityBadge
+                kind="time"
+                expression={s.approach.timeComplexity}
+                note={s.approach.timeComplexityNote}
+              />
+            ) : null}
+            {s.approach.spaceComplexity ? (
+              <ComplexityBadge
+                kind="space"
+                expression={s.approach.spaceComplexity}
+                note={s.approach.spaceComplexityNote}
+              />
+            ) : null}
+          </dl>
+        ) : null}
+      </section>
+
+      <section className="mt-12">
+        <h2 className="mb-4 text-xl font-semibold tracking-tight">C++ solution</h2>
         <CodeBlock code={s.code} />
       </section>
 
@@ -288,7 +270,7 @@ export default async function ProblemPage({ params }: PageParams) {
         <section className="mt-12" aria-labelledby="related-problems-heading">
           <h2
             id="related-problems-heading"
-            className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+            className="mb-4 text-xl font-semibold tracking-tight"
           >
             More {s.topicLabel} problems
           </h2>
