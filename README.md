@@ -11,10 +11,10 @@ My solutions to LeetCode problems, organized by topic and difficulty. Each solut
 
 | Difficulty | Solved |
 |------------|--------|
-| 🟢 Easy    | 32     |
+| 🟢 Easy    | 33     |
 | 🟡 Medium  | 38     |
 | 🔴 Hard    | 6      |
-| **Total**  | **76** |
+| **Total**  | **77** |
 
 ## 📁 Repository Structure
 
@@ -116,6 +116,7 @@ leetcode-solutions/
 | 24 | [Swap Nodes in Pairs](https://leetcode.com/problems/swap-nodes-in-pairs/) | 🟡 Medium | [C++](linked-lists/0024_swap_nodes_in_pairs.cpp) |
 | 83 | [Remove Duplicates from Sorted List](https://leetcode.com/problems/remove-duplicates-from-sorted-list/) | 🟢 Easy | [C++](linked-lists/0083_remove_duplicates_from_sorted_list.cpp) |
 | 141 | [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) | 🟢 Easy | [C++](linked-lists/0141_linked_list_cycle.cpp) |
+| 234 | [Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/) | 🟢 Easy | [C++](linked-lists/0234_palindrome_linked_list.cpp) |
 
 ### Math
 | # | Title | Difficulty | Solution |
