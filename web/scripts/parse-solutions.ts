@@ -101,8 +101,16 @@ function parseExamples(text: string): Example[] {
     const inputMatch = raw.match(/^Input:\s*([\s\S]*?)(?=\n(?:Output:|Explanation:)|$)/m);
     const outputMatch = raw.match(/^Output:\s*([\s\S]*?)(?=\n(?:Explanation:)|$)/m);
     const explanationMatch = raw.match(/^Explanation:\s*([\s\S]*)$/m);
+    const imageMatch = raw.match(/^Image:\s*(https:\/\/\S+)\s+(\d+)x(\d+)\s*$/m);
     if (!inputMatch && !outputMatch) continue;
     out.push({
+      image: imageMatch
+        ? {
+            src: imageMatch[1],
+            width: Number(imageMatch[2]),
+            height: Number(imageMatch[3]),
+          }
+        : undefined,
       input: inputMatch?.[1].trim() ?? "",
       output: outputMatch?.[1].trim() ?? "",
       explanation: explanationMatch?.[1].trim() || undefined,
@@ -339,9 +347,6 @@ function extractCode(source: string): string {
 }
 
 function getClassBody(source: string): string {
-  // Most problems use `class Solution`; design problems (e.g. MyStack) name
-  // the class after the structure being implemented, so fall back to the
-  // first top-level class in the file.
   const classMatch =
     source.match(/^(class\s+Solution\s*\{[\s\S]*?\n\};)/m) ??
     source.match(/^(class\s+\w+\s*\{[\s\S]*?\n\};)/m);

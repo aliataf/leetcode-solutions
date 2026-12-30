@@ -17,7 +17,14 @@ export type Topic =
   | "trees"
   | "two-pointers";
 
+export interface ExampleImage {
+  src: string;
+  width: number;
+  height: number;
+}
+
 export interface Example {
+  image?: ExampleImage;
   input: string;
   output: string;
   explanation?: string;

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, Lightbulb } from "lucide-react";
 import { DifficultyBadge } from "@/components/difficulty-badge";
@@ -212,6 +213,15 @@ export default async function ProblemPage({ params }: PageParams) {
                 <div className="mb-2 text-xs font-semibold text-muted-foreground">
                   Example {idx + 1}
                 </div>
+                {ex.image ? (
+                  <Image
+                    src={ex.image.src}
+                    width={ex.image.width}
+                    height={ex.image.height}
+                    alt={`Diagram for example ${idx + 1} of ${s.title}`}
+                    className="mb-3 h-auto w-full rounded-lg bg-white sm:max-w-md"
+                  />
+                ) : null}
                 <dl className="space-y-1.5 font-mono text-xs leading-relaxed">
                   <div className="flex gap-2">
                     <dt className="shrink-0 text-muted-foreground">Input:</dt>
